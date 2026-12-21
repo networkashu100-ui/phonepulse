@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>PHONEPULSE — Discover Better Smartphones</title>
+<meta name="description" content="Discover smartphones, compare specifications, explore launches and find the best mobile deals in India.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#2563eb;
+  --blue-light:#eff6ff;
+  --bg:#ffffff;
+  --surface:#f8fafc;
+  --text:#111827;
+  --muted:#64748b;
+  --border:#e8edf3;
+  --green:#16a34a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+
+/* Header */
+header{
+  height:76px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1.4px;
+}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{
+  font-size:13px;
+  font-weight:600;
+  color:#475569;
+  transition:.2s;
+}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{
+  width:39px;height:39px;
+  border:1px solid var(--border);
+  background:white;border-radius:12px;
+  display:grid;place-items:center;font-size:17px;
+}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{padding:65px 0 55px}
+.hero-box{
+  background:linear-gradient(120deg,#f0f6ff,#f8fbff 65%,#eef4ff);
+  border:1px solid #e6efff;
+  border-radius:25px;
+  padding:55px 48px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+  position:relative;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  color:var(--blue);
+  border:1px solid #dbeafe;
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.6px;
+}
+.hero h1{
+  font-size:clamp(36px,5vw,57px);
+  line-height:1.13;
+  letter-spacing:-2.5px;
+  margin:20px 0 16px;
+  max-width:550px;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:15px;max-width:460px}
+.search-box{
+  margin-top:27px;
+  background:white;
+  padding:7px;
+  border:1px solid #e2e8f0;
+  box-shadow:0 8px 25px #2563eb0d;
+  border-radius:13px;
+  display:flex;
+  max-width:480px;
+}
+.search-box input{
+  border:0;outline:0;flex:1;
+  min-width:0;padding:12px;
+  font:inherit;font-size:13px;
+}
+.search-box button{
+  background:var(--blue);color:white;
+  border:0;border-radius:9px;
+  padding:0 18px;font-weight:600;
+}
+.hero-buttons{display:flex;gap:12px;margin-top:18px}
+.btn-primary,.btn-outline{
+  padding:12px 18px;border-radius:10px;
+  font-size:12px;font-weight:700;
+  display:inline-block;
+  transition:.2s;
+}
+.btn-primary{background:var(--blue);color:white;border:1px solid var(--blue)}
+.btn-outline{background:white;color:var(--text);border:1px solid var(--border)}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.hero-visual{
+  display:flex;justify-content:center;align-items:center;
+  min-height:280px;position:relative;
+}
+.phone-art{
+  width:145px;height:275px;
+  background:linear-gradient(145deg,#253c5c,#111827);
+  border:5px solid #26364c;border-radius:29px;
+  box-shadow:0 25px 55px #172e5030;
+  transform:rotate(-9deg);
+  position:relative;
+}
+.phone-art:before{
+  content:"";position:absolute;
+  width:55px;height:6px;background:#111827;
+  border-radius:10px;top:7px;left:40px;z-index:2;
+}
+.phone-art:after{
+  content:"";position:absolute;
+  inset:35px 10px 10px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#60a5fa,#2563eb 55%,#172554);
+}
+.phone-art.two{
+  width:130px;height:250px;
+  position:absolute;
+  margin-left:135px;margin-top:25px;
+  background:linear-gradient(140deg,#dbeafe,#94a3b8);
+  transform:rotate(10deg);
+  z-index:0;
+}
+.phone-art.two:after{background:linear-gradient(145deg,#bfdbfe,#64748b)}
+
+/* Sections */
+section{padding:38px 0}
+.section-head{
+  display:flex;align-items:end;
+  justify-content:space-between;
+  gap:15px;margin-bottom:23px;
+}
+.section-head h2{font-size:24px;letter-spacing:-.8px}
+.section-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.view-all{color:var(--blue);font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{
+  border:1px solid var(--border);
+  border-radius:17px;background:white;
+  padding:16px;transition:.25s;
+  min-width:0;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #0f172a0b;
+  border-color:#bfdbfe;
+}
+.product-img{
+  height:175px;
+  background:var(--surface);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;margin-bottom:14px;
+}
+.product-img img{
+  width:100%;height:100%;
+  object-fit:contain;padding:12px;
+  transition:.3s;
+}
+.card:hover .product-img img{transform:scale(1.06)}
+.tag{
+  display:inline-block;
+  font-size:9px;font-weight:700;
+  color:var(--green);background:#f0fdf4;
+  padding:5px 8px;border-radius:6px;
+}
+.card h3{font-size:14px;margin:9px 0 5px}
+.specs{font-size:10px;color:var(--muted);line-height:1.8}
+.price{font-size:19px;font-weight:800;margin-top:9px}
+.price-note{font-size:10px;color:var(--muted)}
+.card-link{
+  display:block;text-align:center;
+  border:1px solid var(--border);
+  padding:9px;border-radius:9px;
+  font-size:11px;font-weight:700;
+  margin-top:13px;color:var(--blue);
+}
+.card-link:hover{background:var(--blue-light)}
+.empty-message{color:var(--muted);font-size:13px;padding:15px 0}
+
+/* Budget */
+.budget-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.budget{
+  background:var(--surface);border:1px solid var(--border);
+  padding:20px 10px;border-radius:13px;
+  text-align:center;transition:.2s;
+}
+.budget:hover{background:var(--blue-light);border-color:#bfdbfe}
+.budget strong{font-size:15px;display:block}
+.budget span{font-size:10px;color:var(--muted)}
+
+/* Deal banner */
+.deal-banner{
+  padding:35px;
+  background:#eff6ff;
+  border:1px solid #dbeafe;
+  border-radius:20px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.deal-banner h2{font-size:25px;letter-spacing:-1px}
+.deal-banner p{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* News */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.news-card{border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.news-img{height:165px;background:var(--surface);overflow:hidden}
+.news-img img{width:100%;height:100%;object-fit:cover}
+.news-content{padding:16px}
+.news-content small{color:var(--blue);font-size:10px;font-weight:700}
+.news-content h3{font-size:14px;line-height:1.5;margin:8px 0}
+.news-content p{font-size:11px;color:var(--muted)}
+
+/* Footer */
+footer{
+  background:#f8fafc;
+  border-top:1px solid var(--border);
+  margin-top:50px;padding:45px 0 20px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer p{color:var(--muted);font-size:12px;margin-top:12px;max-width:350px}
+footer h4{font-size:13px;margin-bottom:12px}
+footer a{display:block;font-size:11px;color:var(--muted);margin:9px 0}
+.copyright{border-top:1px solid var(--border);margin-top:30px;padding-top:18px;font-size:10px;color:var(--muted);text-align:center}
+
+/* Search */
+#searchStatus{font-size:12px;color:var(--blue);margin-top:10px}
+.hidden{display:none!important}
+
+/* Mobile */
+@media(max-width:850px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .hero-box{grid-template-columns:1fr;padding:35px 25px}
+  .hero-visual{min-height:220px}
+  .phone-art{width:115px;height:220px}
+  .phone-art.two{width:105px;height:200px;margin-left:100px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .budget-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){
+  header{height:65px}
+  .logo{font-size:22px}
+  .hero{padding:25px 0}
+  .hero-box{padding:28px 20px;border-radius:19px}
+  .hero h1{font-size:39px;letter-spacing:-1.8px}
+  .hero p{font-size:13px}
+  .hero-visual{min-height:195px}
+  .hero-buttons{flex-wrap:wrap}
+  .section-head h2{font-size:20px}
+  .grid{gap:10px}
+  .card{padding:10px;border-radius:13px}
+  .product-img{height:135px}
+  .card h3{font-size:12px}
+  .price{font-size:16px}
+  .budget-grid{grid-template-columns:repeat(2,1fr)}
+  .deal-banner{padding:23px;display:block}
+  .deal-banner h2{font-size:21px}
+  .deal-banner .btn-primary{margin-top:16px}
+  .news-grid{grid-template-columns:1fr}
+  .news-img{height:190px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">PHONE<span>PULSE.</span></a>
+
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#phones">Smartphones</a>
+      <a href="#deals">Best Deals</a>
+      <a href="#compare">Compare</a>
+      <a href="#upcoming">Upcoming</a>
+      <a href="#news">Tech News</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="focusSearch()" aria-label="Search">⌕</button>
+      <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden" style="background:white;border-bottom:1px solid var(--border);padding:15px 5%;">
+    <a href="#phones">Smartphones</a> ·
+    <a href="#deals">Deals</a> ·
+    <a href="#upcoming">Upcoming</a> ·
+    <a href="#news">News</a>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<section class="hero">
+  <div class="hero-box">
+    <div>
+      <span class="eyebrow">✦ YOUR SMARTPHONE GUIDE</span>
+      <h1>Find Your Next <span>Smartphone.</span></h1>
+      <p>Discover the latest phones, explore exciting launches, compare specifications and find better deals.</p>
+
+      <div class="search-box">
+        <input id="phoneSearch" type="search" placeholder="Search any smartphone..." oninput="searchPhones()">
+        <button onclick="searchPhones()">Search</button>
+      </div>
+      <div id="searchStatus"></div>
+
+      <div class="hero-buttons">
+        <a href="#phones" class="btn-primary">Explore Phones →</a>
+        <a href="#deals" class="btn-outline">Explore Deals</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-art two"></div>
+      <div class="phone-art"></div>
+    </div>
+  </div>
+</section>
+
+<section id="deals">
+  <div class="section-head">
+    <div>
+      <h2>Today's Best Deals</h2>
+      <p>Discover smartphone offers and exciting prices.</p>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="deal-banner">
+    <div>
+      <span class="eyebrow">SMART BUYING STARTS HERE</span>
+      <h2>Find the right phone at the right price.</h2>
+      <p>Explore phones according to your budget and requirements.</p>
+    </div>
+    <a href="#phones" class="btn-primary">Explore Smartphones →</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div>
+      <h2>Explore By Budget</h2>
+      <p>Find smartphones that fit your budget.</p>
+    </div>
+  </div>
+  <div class="budget-grid">
+    <a href="#phones" class="budget"><strong>Under ₹10K</strong><span>Budget phones</span></a>
+    <a href="#phones" class="budget"><strong>Under ₹15K</strong><span>Value phones</span></a>
+    <a href="#phones" class="budget"><strong>Under ₹20K</strong><span>Mid-range</span></a>
+    <a href="#phones" class="budget"><strong>Under ₹30K</strong><span>Premium mid-range</span></a>
+    <a href="#phones" class="budget"><strong>Under ₹50K</strong><span>Flagship killers</span></a>
+  </div>
+</section>
+
+<section id="phones">
+  <div class="section-head">
+    <div>
+      <h2>Popular Smartphones</h2>
+      <p>Explore smartphone specifications and features.</p>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+
+  <div class="grid" id="phoneGrid">
+
+    <article class="card" data-name="samsung galaxy s25">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500" alt="Smartphone">
+      </div>
+      <span class="tag">POPULAR</span>
+      <h3>Samsung Galaxy Series</h3>
+      <p class="specs">AMOLED · 5G · Premium Design</p>
+      <div class="price">Explore Price</div>
+      <p class="price-note">Price to be verified</p>
+      <a href="#" class="card-link">View Details →</a>
+    </article>
+
+    <article class="card" data-name="oneplus smartphone">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500" alt="Smartphone">
+      </div>
+      <span class="tag">FEATURED</span>
+      <h3>OnePlus Series</h3>
+      <p class="specs">Fast Charging · AMOLED · 5G</p>
+      <div class="price">Explore Price</div>
+      <p class="price-note">Price to be verified</p>
+      <a href="#" class="card-link">View Details →</a>
+    </article>
+
+    <article class="card" data-name="iphone apple">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" alt="Smartphone">
+      </div>
+      <span class="tag">PREMIUM</span>
+      <h3>Apple iPhone Series</h3>
+      <p class="specs">iOS · Premium Camera · 5G</p>
+      <div class="price">Explore Price</div>
+      <p class="price-note">Price to be verified</p>
+      <a href="#" class="card-link">View Details →</a>
+    </article>
+
+    <article class="card" data-name="xiaomi redmi">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone">
+      </div>
+      <span class="tag">VALUE PICK</span>
+      <h3>Xiaomi / Redmi Series</h3>
+      <p class="specs">5G · High Performance · AMOLED</p>
+      <div class="price">Explore Price</div>
+      <p class="price-note">Price to be verified</p>
+      <a href="#" class="card-link">View Details →</a>
+    </article>
+
+  </div>
+  <p id="noResults" class="empty-message hidden">No matching smartphones found.</p>
+</section>
+
+<section id="upcoming">
+  <div class="section-head">
+    <div>
+      <h2>Upcoming Smartphones</h2>
+      <p>Stay updated with upcoming smartphone launches.</p>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="deal-banner">
+    <div>
+      <span class="eyebrow">COMING SOON</span>
+      <h2>What's launching next?</h2>
+      <p>Discover upcoming devices, official announcements and launch news.</p>
+    </div>
+    <a href="#news" class="btn-primary">Explore Updates →</a>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="section-head">
+    <div>
+      <h2>Compare Smartphones</h2>
+      <p>Compare features and make smarter buying decisions.</p>
+    </div>
+  </div>
+  <div class="budget-grid">
+    <a href="#phones" class="budget"><strong>Camera</strong><span>Compare cameras</span></a>
+    <a href="#phones" class="budget"><strong>Performance</strong><span>Compare processors</span></a>
+    <a href="#phones" class="budget"><strong>Battery</strong><span>Compare batteries</span></a>
+    <a href="#phones" class="budget"><strong>Display</strong><span>Compare screens</span></a>
+    <a href="#phones" class="budget"><strong>Overall</strong><span>Compare phones</span></a>
+  </div>
+</section>
+
+<section id="news">
+  <div class="section-head">
+    <div>
+      <h2>Latest Tech News</h2>
+      <p>Explore the latest technology updates.</p>
+    </div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+
+  <div class="news-grid">
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700" alt="Technology">
+      </div>
+      <div class="news-content">
+        <small>TECHNOLOGY</small>
+        <h3>Discover What's New in Smartphone Technology</h3>
+        <p>Explore new features and innovations in mobile technology.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" alt="Technology news">
+      </div>
+      <div class="news-content">
+        <small>ANDROID</small>
+        <h3>Explore the Latest Android Developments</h3>
+        <p>Stay informed about software and mobile updates.</p>
+      </div>
+    </article>
+
+    <article class="news-card">
+      <div class="news-img">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" alt="Technology">
+      </div>
+      <div class="news-content">
+        <small>BUYING GUIDE</small>
+        <h3>Things to Check Before Buying a Smartphone</h3>
+        <p>Understand the features that matter when choosing a phone.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">PHONE<span>PULSE.</span></a>
+        <p>Your destination for smartphone discoveries, comparisons, technology news and better buying decisions.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#phones">Smartphones</a>
+        <a href="#deals">Best Deals</a>
+        <a href="#compare">Compare Phones</a>
+        <a href="#upcoming">Upcoming Phones</a>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <a href="#news">Tech News</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 PHONEPULSE. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+function focusSearch(){
+  document.getElementById('phoneSearch').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+}
+
+function searchPhones(){
+  const query=document.getElementById('phoneSearch').value.toLowerCase().trim();
+  const cards=document.querySelectorAll('#phoneGrid .card');
+  let count=0;
+
+  cards.forEach(card=>{
+    const name=card.dataset.name.toLowerCase();
+    const match=name.includes(query);
+    card.style.display=match?'':'none';
+    if(match) count++;
+  });
+
+  document.getElementById('noResults').classList.toggle('hidden',count!==0);
+  document.getElementById('searchStatus').textContent=
+    query ? count+' matching result(s) found.' : '';
+}
+</script>
+
+</body>
+</html>
