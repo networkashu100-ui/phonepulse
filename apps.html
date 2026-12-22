@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Apps — AppZone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AppZone home"><span class="brand-mark">A</span><span>App<span class="brand-blue">Zone</span></span></a>
+    <nav class="main-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="apps.html">Apps</a></nav>
+    <a class="header-search" href="#appSearch" aria-label="Go to search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.2 16.2 4.3 4.3"></path></svg></a>
+  </header>
+  <main class="page-width apps-page">
+    <div class="apps-intro reveal"><span class="eyebrow"><span class="eyebrow-dot"></span> APP LIBRARY</span><h1>Find your <span>next app.</span></h1><p>Search and explore apps in the AppZone collection.</p></div>
+    <form class="search-box apps-search reveal" id="appSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.2 16.2 4.3 4.3"></path></svg><input id="appSearchInput" type="search" placeholder="Search by app name..." autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.2 16.2 4.3 4.3"></path></svg></button></form>
+    <div class="results-top"><h2>All apps</h2><span id="resultCount"></span></div>
+    <div class="app-grid all-app-grid" id="allAppsGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>No apps found. Try another search.</div>
+  </main>
+  <footer class="site-footer"><span class="footer-brand">App<span>Zone</span></span><span>Discover · Explore · Enjoy</span><span class="footer-status"><i></i> Preview version</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
